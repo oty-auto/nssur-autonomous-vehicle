@@ -1,6 +1,6 @@
 # NSSUR Autonomous Vehicle Control
 
-I led Team NSSUR's electrical and software group for a 2026 student autonomous vehicle. My work included integrating camera, LiDAR, GNSS and IMU inputs in ROS 2, connecting the controller to STM32F439 steering, braking and drive control over 500 kbit/s CAN, and designing, fabricating and checking the controller interface PCB.
+I led Team NSSUR's electrical and software group for a 2026 student autonomous vehicle. My work included integrating camera, LiDAR, GNSS and IMU inputs in ROS 2 with Python, connecting the controller to STM32F439 C firmware for steering, braking and drive control over 500 kbit/s CAN, and designing, fabricating and checking the controller interface PCB.
 
 ## Start with one engineering case
 
@@ -11,6 +11,25 @@ I led Team NSSUR's electrical and software group for a 2026 student autonomous v
 - [Download the full source snapshot](nssur-autonomous-vehicle-source.zip)
 
 **한국어 요약** · 10 Hz 경로 갱신과 150 ms 추종 지연이 겹칠 때 경로 상실을 재현했습니다. 결과의 원본 시각에 맞춰 경로 정보를 연결하고, 기존 유효시간과 최대 보관 개수를 유지한 뒤 재생·회귀시험을 확인했습니다.
+
+## C++17 steering calculation and verification
+
+A post-project port extracts the Python Pure Pursuit calculations into a standalone C++17 program. It covers forward lookahead target selection and interpolation, curve preview and gain scheduling, lateral target offset, terminal target selection, directional gains and angle limiting.
+
+- [C++17 source](pure_pursuit.cpp)
+- [Python/C++ comparison runner](check_cpp_pure_pursuit.py)
+
+Run with Python 3 and a C++17 compiler:
+
+```sh
+python3 check_cpp_pure_pursuit.py
+```
+
+The comparison loads the original Python calculation from the source archive in this repository. The 1,020 synthetic cases include straight and curved paths, gain and angle limits, and invalid inputs. All 821 valid and 199 invalid cases matched the reference, including validity, target coordinates and steering output. Floating-point comparisons use an absolute and relative tolerance of 1e-9.
+
+The documented vehicle tests used the ROS 2 Python and STM32 C stack. The C++ program prints offline calculations. The comparison covers the selected calculation functions and their numerical outputs.
+
+**한국어 요약** · 교차로 조향 계산을 C++17로 이식했습니다. 목표점·조향 명령·유효성 판정을 기존 Python 구현과 합성 입력 1,020개로 비교했습니다. 기존 Python/C 실차 시험과는 별도 검증입니다.
 
 ## Verified on the project
 
