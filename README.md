@@ -1,26 +1,27 @@
 # NSSUR Autonomous Vehicle Control
 
-Control and integration source from Team NSSUR's 2026 student autonomous vehicle. I led the electrical and software group and worked on sensor integration, vehicle control, the controller interface PCB, and vehicle testing.
+I led Team NSSUR's electrical and software group for a 2026 student autonomous vehicle. My work included integrating camera, LiDAR, GNSS and IMU inputs in ROS 2, connecting the controller to STM32F439 steering, braking and drive control over 500 kbit/s CAN, and designing, fabricating and checking the controller interface PCB.
 
-ROS 2 integrates camera, LiDAR, GNSS, and IMU inputs with the path-following and control software. A CAN link connects the control stack to two STM32F439 projects for steering, braking, drive control, and wheel-speed measurement.
+## Start with one engineering case
 
-## Source layout
+**A valid path could disappear from the supervisor under a 150 ms follower delay.** I reproduced the dependency on update timing, changed path-history retention and result matching, and checked the result in offline regressions. The case shows the original failure condition, the implementation details and the validation scope.
 
-| Directory | Contents |
+- [Read the case and the event timeline](path-update-delay.md)
+- [Run the Python reproduction](path_update_replay.py) with synthetic timestamps and no vehicle dependencies
+- [Download the full source snapshot](nssur-autonomous-vehicle-source.zip)
+
+**한국어 요약** · 10 Hz 경로 갱신과 150 ms 추종 지연이 겹칠 때 경로 상실을 재현했습니다. 결과의 원본 시각에 맞춰 경로 정보를 연결하고, 기존 유효시간과 최대 보관 개수를 유지한 뒤 재생·회귀시험을 확인했습니다.
+
+## Verified on the project
+
+| Work | Evidence |
 | --- | --- |
-| `src/` | Five ROS 2 packages for lane detection, tracking and following, traffic lights, and LiDAR obstacle handling |
-| `scripts/` | Runtime orchestration, GNSS and IMU handling, path-following logic, replay, diagnostics, and regression tests |
-| `config/` | Vehicle, sensor, and navigation configuration from the archived workspace |
-| `stm32/` | Actuator and drive-controller application source, CubeMX project files, and linker scripts |
-| `research/gnss_imu_intersection_sim/` | Offline GNSS/IMU intersection simulation |
-| `tools/traffic_arrow_offline/` | Offline traffic-arrow evaluation source and tests |
+| Path-update timing | Recorded-data replay, offline regressions and an independently runnable timing example |
+| Initial steering direction | Checked the steering command in replay and observed wheel motion on the vehicle |
+| Sensor and control integration | K-City pretests covered straight driving, intersection turns, a restart after a three-second stop, and a signalized intersection |
 
-## Engineering and verification
+A separate filmed run ended after the vehicle did not receive a brake-release response. At the official event, the vehicle passed inspection after wiring repairs and did not qualify after the separate braking test.
 
-- Replayed recorded sensor data to reproduce intermittent path loss and revised path history and update association. Added a guard against initial opposite-direction steering and checked the corresponding wheel response on the vehicle.
-- Used K-City recordings to build and test paths and tune Pure Pursuit. Real-vehicle pretests exercised straight driving, intersection turns, a restart after a three-second stop, and a signalized intersection.
-- Maintained separate checks for replay, simulation, and physical hardware. The official event braking test was a separate outcome from the earlier pretests.
+## Source archive
 
-## Reproducing the project
-
-This is a source snapshot from the November 2026 project archive. ROS 2 runtime launches depend on the original hardware, local configuration, and external model assets. STM32 projects require the corresponding CubeMX libraries and middleware. The snapshot includes test sources and configuration, with recorded runs and generated build files held separately. Python and shell syntax were checked during preparation.
+The archive preserves the ROS 2 workspace, configuration, test sources, GNSS/IMU simulation, traffic-arrow evaluation and two STM32F439 firmware projects. The archived ROS 2 runtime uses local hardware, original configuration and external model assets. The standalone reproduction above runs independently of that setup.
