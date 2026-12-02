@@ -6,7 +6,7 @@ The node consumes a path, terminal-segment metadata and optional guide correctio
 
 ## Build and integration test
 
-In a ROS 2 Humble workspace with `nlohmann-json3-dev` installed, run these commands from the repository root.
+In a ROS 2 Humble workspace with `nlohmann-json3-dev` and `python3-yaml` installed, run these commands from the repository root.
 
 ```sh
 source /opt/ros/humble/setup.bash
@@ -15,4 +15,4 @@ source install/setup.bash
 python3 cpp_ros2/check_ros_topics.py nssur-autonomous-vehicle-source.zip
 ```
 
-The test starts the archived Python node and the C++ node. Both receive the same ROS messages on localhost and publish to separate test topics. It compares all seven output topics for straight and curved paths, path expiry and recovery, duplicate timestamps, terminal segments, guide corrections, malformed metadata and invalid frames. These are ROS integration cases using generated paths. Vehicle results in the project archive refer to the original vehicle stack.
+The test starts the archived Python node and the C++ node with the archive’s vehicle parameters, including the rear-axle frame. Both receive the same ROS messages on localhost and publish to separate test topics. A second profile enables guide correction in `base_link`. The test compares all seven output topics for straight and curved paths, path expiry and recovery, duplicate timestamps, terminal segments, guide corrections, malformed metadata and invalid frames. These are ROS integration cases using generated paths. Vehicle results in the project archive refer to the original vehicle stack.
