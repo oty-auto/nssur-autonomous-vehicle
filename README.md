@@ -2,6 +2,14 @@
 
 I led Team NSSUR's electrical and software group for a 2026 student autonomous vehicle. My work included integrating camera, LiDAR, GNSS and IMU inputs in ROS 2 with Python, connecting the controller to STM32F439 C firmware for steering, braking and drive control over 500 kbit/s CAN, and designing, fabricating and checking the controller interface PCB.
 
+## C++17 ROS 2 intersection follower
+
+The post-project C++17 port preserves the archived follower's path input, timing checks and steering outputs. GitHub Actions built the node on Ubuntu with ROS 2 Humble, then ran the original Python and C++ nodes side by side. All seven output topics matched across 16 ROS message scenarios under the archived vehicle profile and a separate guide-correction profile. The scenarios include curved paths, path expiry, duplicate timestamps and invalid frames.
+
+- [C++ node and instructions](cpp_ros2/README.md)
+- [ROS 2 integration test](cpp_ros2/check_ros_topics.py)
+- [Ubuntu build and integration-test run](https://github.com/oty-auto/nssur-autonomous-vehicle/actions/runs/46911367768)
+
 ## Start with one engineering case
 
 **A valid path could disappear from the supervisor under a 150 ms follower delay.** I reproduced the dependency on update timing, changed path-history retention and result matching, and checked the result in offline regressions. The case shows the original failure condition, the implementation details and the validation scope.
@@ -14,7 +22,7 @@ I led Team NSSUR's electrical and software group for a 2026 student autonomous v
 
 ## C++17 steering calculation and verification
 
-A post-project port extracts the Python Pure Pursuit calculations into a standalone C++17 program. It covers forward lookahead target selection and interpolation, curve preview and gain scheduling, lateral target offset, terminal target selection, directional gains and angle limiting.
+A standalone C++17 program covers forward lookahead target selection and interpolation, curve preview and gain scheduling, lateral target offset, terminal target selection, directional gains and angle limiting.
 
 - [C++17 source](pure_pursuit.cpp)
 - [Python/C++ comparison runner](check_cpp_pure_pursuit.py)
@@ -27,7 +35,7 @@ python3 check_cpp_pure_pursuit.py
 
 The comparison loads the original Python calculation from the source archive in this repository. The 1,020 synthetic cases include straight and curved paths, gain and angle limits, and invalid inputs. All 821 valid and 199 invalid cases matched the reference, including validity, target coordinates and steering output. Floating-point comparisons use an absolute and relative tolerance of 1e-9.
 
-The documented vehicle tests used the ROS 2 Python and STM32 C stack. The C++ program prints offline calculations. The comparison covers the selected calculation functions and their numerical outputs.
+The documented vehicle tests used the ROS 2 Python and STM32 C stack. The standalone calculation program prints offline outputs.
 
 **한국어 요약** · 교차로 조향 계산을 C++17로 이식했습니다. 목표점·조향 명령·유효성 판정을 기존 Python 구현과 합성 입력 1,020개로 비교했습니다. 기존 Python/C 실차 시험과는 별도 검증입니다.
 

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>nssur_cpp_follower</name>
+  <version>0.1.0</version>
+  <description>C++ port of the Team NSSUR intersection follower ROS 2 node.</description>
+  <maintainer email="oty-auto@users.noreply.github.com">Taeyoung Oh</maintainer>
+  <license>NOASSERTION</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>builtin_interfaces</depend>
+  <depend>nav_msgs</depend>
+  <depend>nlohmann-json-dev</depend>
+  <depend>rclcpp</depend>
+  <depend>std_msgs</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>
