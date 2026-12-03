@@ -2,6 +2,14 @@
 
 I led Team NSSUR's electrical and software group for a 2026 student autonomous vehicle. My work included integrating camera, LiDAR, GNSS and IMU inputs in ROS 2 with Python, connecting the controller to STM32F439 C firmware for steering, braking and drive control over 500 kbit/s CAN, and designing, fabricating and checking the controller interface PCB.
 
+## K-City vehicle pretest
+
+This 39-second video shows two excerpts from a 2026 pretest on our student-built vehicle. It shows the vehicle taking a curve and then approaching a stop before a right turn. The control program stopped after it did not receive a reply to the brake-release command. The vehicle ran the original ROS 2 Python and STM32 C stack.
+
+https://github.com/user-attachments/assets/eecc3dba-df3a-4435-a824-8655d72d0076
+
+**한국어 요약** · K-City 실차 사전 시험의 곡선 주행과 우회전 전 정지 구간입니다. 정지 후 브레이크 복귀 명령에 대한 응답이 없어 해당 회차는 그 지점에서 끝났습니다.
+
 ## C++17 ROS 2 intersection follower
 
 The post-project C++17 port preserves the archived follower's path input, timing checks and steering outputs. GitHub Actions built the node on Ubuntu with ROS 2 Humble, then ran the original Python and C++ nodes side by side. All seven output topics matched across 16 ROS message scenarios under the archived vehicle profile and a separate guide-correction profile. The scenarios include curved paths, path expiry, duplicate timestamps and invalid frames.
@@ -47,7 +55,7 @@ The documented vehicle tests used the ROS 2 Python and STM32 C stack. The standa
 | Initial steering direction | Checked the steering command in replay and observed wheel motion on the vehicle |
 | Sensor and control integration | K-City pretests covered straight driving, intersection turns, a restart after a three-second stop, and a signalized intersection |
 
-A separate filmed run ended after the vehicle did not receive a brake-release response. At the official event, the vehicle passed inspection after wiring repairs and did not qualify after the separate braking test.
+At the official event, the vehicle passed inspection after wiring repairs and did not qualify after the separate braking test.
 
 ## Source archive
 
