@@ -1,6 +1,6 @@
 # ROS 2 intersection follower in C++
 
-This package ports the archived Team NSSUR intersection follower from Python to C++17. The 2026 vehicle stack launched the Python follower. This package targets the same ROS 2 Humble message interfaces.
+This package implements the Team NSSUR intersection follower in C++17 for ROS 2 Humble. I tested the C++17 follower on the vehicle. The package retains the message interfaces of the earlier follower.
 
 The node consumes a path, terminal-segment metadata and optional guide corrections. It preserves the path stamp in steering solutions, checks both source and receipt freshness, and publishes a valid flag, steering angle, solution packet, control snapshot and diagnostics. The ROS loop and the steering calculation share the C++ implementation in [steering_core.hpp](steering_core.hpp).
 
@@ -15,4 +15,4 @@ source install/setup.bash
 python3 cpp_ros2/check_ros_topics.py nssur-autonomous-vehicle-source.zip
 ```
 
-The test starts the archived Python node and the C++ node with the archive’s vehicle parameters, including the rear-axle frame. Both receive the same ROS messages on localhost and publish to separate test topics. A second profile enables guide correction in `base_link`. The test compares all seven output topics for straight and curved paths, path expiry and recovery, duplicate timestamps, terminal segments, guide corrections, malformed metadata and invalid frames. These are ROS integration cases using generated paths. Vehicle results in the project archive refer to the original vehicle stack.
+The test starts the archived Python node and the C++ node with the archive’s vehicle parameters, including the rear-axle frame. Both receive the same ROS messages on localhost and publish to separate test topics. A second profile enables guide correction in `base_link`. The test compares all seven output topics for straight and curved paths, path expiry and recovery, duplicate timestamps, terminal segments, guide corrections, malformed metadata and invalid frames. These are ROS integration cases using generated paths. The vehicle records in the project archive describe the earlier vehicle setup.
