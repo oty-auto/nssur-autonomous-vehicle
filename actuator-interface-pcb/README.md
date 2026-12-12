@@ -1,8 +1,8 @@
 # TEAM NSSUR Actuator Interface PCB
 
-I designed the schematic and four-layer layout of this STM32F439ZIT6 board in EasyEDA. It brings the vehicle’s steering and brake driver interfaces, CAN, speed sensor inputs, and the Kelly throttle and emergency-stop connections onto a board approximately 103 × 69 mm.
+In June 2026, I designed and fabricated this STM32F439ZIT6 actuator interface PCB and installed it on the vehicle in preparation for the competition. The four-layer board brings the vehicle’s steering and brake driver interfaces, CAN, speed sensor inputs, and the Kelly throttle and emergency-stop connections onto a board approximately 103 × 69 mm.
 
-The [K-City pretest footage](../README.md#k-city-vehicle-pretest) records the project vehicle’s cornering and stop.
+**I used that same PCB for steering and braking during the [K-City pretest shown in the video](../README.md#k-city-vehicle-pretest).**
 
 ![EasyEDA 3D model with the steering and brake connectors along the front edge and screw terminals around the board](3d-assembly.png)
 
@@ -26,4 +26,4 @@ The schematic shows the MCU pin assignments, power and CAN blocks, and the steer
 
 I checked the schematic connections, verified the new screw terminal pads against the drill output, and completed EasyEDA design-rule checking with zero reported errors.
 
-**한국어 요약** · 대회 차량의 조향·제동 14핀 하네스에 맞춰 STM32 기반 4층 PCB를 설계했습니다. 회로도, 상위 배선과 3D 모델을 통해 핀 배정과 커넥터 배치를 확인할 수 있습니다. EasyEDA에서 회로 연결과 설계 규칙을 검토했습니다.
+**한국어 요약** · 2026년 6월 대회 준비 과정에서 전장 제어 PCB를 직접 설계·제작해 차량에 장착했습니다. K-City 사전 주행 영상에서도 이 PCB로 조향·제동 동작을 확인했습니다. 회로도·상위 배선도·3D 모델에는 기존 하네스에 맞춘 핀 배정과 커넥터 배치를 정리했습니다.
