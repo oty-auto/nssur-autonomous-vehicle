@@ -1,6 +1,6 @@
 # NSSUR Autonomous Vehicle Control
 
-I implemented a **C++17 ROS 2 intersection path follower** and tested it on a student-built autonomous vehicle. As Team NSSUR’s electrical and software lead, I also integrated camera, LiDAR, GNSS and IMU inputs, connected steering, braking and drive control to STM32F439 C firmware over 500 kbit/s CAN, and designed, fabricated, and installed the [actuator interface PCB](actuator-interface-pcb/README.md) on the vehicle in June 2026.
+I implemented a **C++17 ROS 2 intersection path follower** and tested it on a student-built autonomous vehicle. As Team NSSUR’s electrical and software lead, I also integrated camera, LiDAR, GNSS and IMU inputs, and connected steering, braking and drive control to STM32F439 C firmware over 500 kbit/s CAN. I also built the vehicle’s [actuator interface PCB](actuator-interface-pcb/README.md).
 
 ## C++17 ROS 2 intersection follower
 
@@ -16,7 +16,7 @@ GitHub Actions built the node on Ubuntu with ROS 2 Humble. In a separate integra
 
 ## K-City vehicle pretest
 
-This 39-second video shows two excerpts from a 2026 pretest on our student-built vehicle. It shows the vehicle taking a curve and then approaching a stop before a right turn. The control program stopped after it did not receive a reply to the brake-release command. The vehicle in the footage used the same actuator interface PCB that I installed in June 2026.
+This 39-second video shows two excerpts from a 2026 pretest on our student-built vehicle. It shows the vehicle taking a curve and then approaching a stop before a right turn. The control program stopped after it did not receive a reply to the brake-release command. The car in the video used the actuator interface PCB I built for the competition.
 
 https://github.com/user-attachments/assets/eecc3dba-df3a-4435-a824-8655d72d0076
 
@@ -61,9 +61,9 @@ At the official event, the vehicle passed inspection after wiring repairs and di
 
 ## Actuator interface PCB
 
-I designed the [four-layer actuator interface PCB](actuator-interface-pcb/README.md) around the vehicle’s steering and brake harnesses, fabricated it, and installed it in June 2026 while preparing for the competition. I verified steering and braking with that same board during the K-City pretest shown above. The design page includes the schematic, top-layer routing, 3D model, and CAD checks.
+While preparing for the competition, I designed and built the [four-layer actuator interface PCB](actuator-interface-pcb/README.md) to match the vehicle’s steering and brake harnesses. I installed it on the car and checked steering and braking with that board during the K-City pretest shown above. The design page includes the schematic, top-layer routing, 3D model, and CAD checks.
 
-**한국어 요약** · 2026년 6월 대회 준비 과정에서 조향·제동 인터페이스 PCB를 직접 설계·제작해 차량에 장착했습니다. 위 K-City 사전 주행 영상에서도 같은 PCB를 사용해 조향·제동 동작을 확인했습니다. [회로도·배선도·3D 모델 보기](actuator-interface-pcb/README.md)
+**한국어 요약** · 대회를 준비하며 기존 조향·제동 하네스에 맞춰 인터페이스 PCB를 직접 설계·제작하고 차량에 장착했습니다. 위 K-City 사전 주행에서도 이 보드로 조향과 제동을 확인했습니다. [회로도·배선도·3D 모델 보기](actuator-interface-pcb/README.md)
 
 ## Source archive
 
