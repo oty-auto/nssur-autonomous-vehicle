@@ -59,6 +59,14 @@ The comparison loads the original Python calculation from the source archive in 
 
 At the official event, the vehicle passed inspection after wiring repairs and did not qualify after the separate braking test.
 
+## Wheel-speed feedback
+
+I added a Hall-effect wheel-speed sensor to measure low-speed motion and detect standstill. The previous year’s vehicle had no wheel-speed sensor. During vehicle testing, the sensor bracket could not maintain a steady gap between the sensor and the toothed target, and pulses sometimes stopped arriving for extended periods. Filtering could not distinguish those gaps from a real stop. The vehicle repeatedly stopped during testing, so I excluded wheel-speed feedback from the final driving controller.
+
+The [source archive](nssur-autonomous-vehicle-source.zip) contains `config/autonomy_supervisor.yaml`, where `use_wheel_speed_for_control` is set to `false` by default. The wheel-speed bridge still publishes the sensor reading and its validity.
+
+**한국어 요약** · 저속 주행과 정지 여부를 판단하기 위해 전년도에 없던 홀 효과 휠속도 센서를 추가했습니다. 실차에서 브래킷 고정이 불안정해 톱니 검출 펄스가 장시간 끊겼습니다. 필터링을 적용해도 실제 정지와 신호 누락을 구별할 수 없어 주행 중 정지가 반복됐고, 최종 주행 제어에서 휠속도 피드백을 제외했습니다.
+
 ## Actuator interface PCB
 
 While preparing for the competition, I designed and built the [four-layer actuator interface PCB](actuator-interface-pcb/README.md) to match the vehicle’s steering and brake harnesses. I installed it on the car and checked steering and braking with that board during the K-City pretest shown above. The design page includes the schematic, top-layer routing, 3D model, and CAD checks.
