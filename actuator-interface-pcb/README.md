@@ -1,6 +1,6 @@
 # TEAM NSSUR Actuator Interface PCB
 
-In June 2026, I designed and fabricated this STM32F439ZIT6 actuator interface PCB and installed it on the vehicle in preparation for the competition. The four-layer board brings the vehicle’s steering and brake driver interfaces, CAN, speed sensor inputs, and the Kelly throttle and emergency-stop connections onto a board approximately 103 × 69 mm.
+While preparing for the competition, I designed and built this STM32F439ZIT6 actuator interface PCB and installed it on the vehicle. The four-layer board brings the vehicle’s steering and brake driver interfaces, CAN, speed sensor inputs, and the Kelly throttle and emergency-stop connections onto a board approximately 103 × 69 mm.
 
 **I used that same PCB for steering and braking during the [K-City pretest shown in the video](../README.md#k-city-vehicle-pretest).**
 
@@ -26,4 +26,4 @@ The schematic shows the MCU pin assignments, power and CAN blocks, and the steer
 
 I checked the schematic connections, verified the new screw terminal pads against the drill output, and completed EasyEDA design-rule checking with zero reported errors.
 
-**한국어 요약** · 2026년 6월 대회 준비 과정에서 전장 제어 PCB를 직접 설계·제작해 차량에 장착했습니다. K-City 사전 주행 영상에서도 이 PCB로 조향·제동 동작을 확인했습니다. 회로도·상위 배선도·3D 모델에는 기존 하네스에 맞춘 핀 배정과 커넥터 배치를 정리했습니다.
+**한국어 요약** · 대회를 준비하며 전장 제어 PCB를 직접 설계·제작해 차량에 장착했습니다. K-City 사전 주행 영상에서도 이 보드를 사용해 조향과 제동을 확인했습니다. 회로도·상위 배선도·3D 모델에는 기존 하네스에 맞춘 핀 배정과 커넥터 배치를 정리했습니다.
