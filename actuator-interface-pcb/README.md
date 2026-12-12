@@ -12,6 +12,8 @@ While preparing for the competition, I designed and built this STM32F439ZIT6 act
 - Placed the harness connectors and field-wiring screw terminals on the board edges so wiring can be attached from the perimeter.
 - Used an SN65HVD230 CAN transceiver and a 3.3 V regulator supplied by USB 5 V. Routed the Kelly throttle command from the STM32 DAC and brought out speed sensor inputs on a separate terminal.
 
+The sensor terminal made wheel-speed measurements available to the controller. The [wheel-speed feedback notes](../README.md#wheel-speed-feedback) explain why the final driving controller ran with that feedback disabled.
+
 ## Layout and schematic
 
 The top-layer view shows copper traces in red, with the connector footprints and silkscreen labels.
