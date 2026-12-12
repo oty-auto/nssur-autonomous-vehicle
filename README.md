@@ -1,6 +1,6 @@
 # NSSUR Autonomous Vehicle Control
 
-I implemented a **C++17 ROS 2 intersection path follower** and tested it on a student-built autonomous vehicle. As Team NSSUR’s electrical and software lead, I also integrated camera, LiDAR, GNSS and IMU inputs, connected steering, braking and drive control to STM32F439 C firmware over 500 kbit/s CAN, and worked on controller interface PCB design, fabrication, and functional testing. The [actuator interface PCB revision](actuator-interface-pcb/README.md) below was designed after the competition.
+I implemented a **C++17 ROS 2 intersection path follower** and tested it on a student-built autonomous vehicle. As Team NSSUR’s electrical and software lead, I also integrated camera, LiDAR, GNSS and IMU inputs, connected steering, braking and drive control to STM32F439 C firmware over 500 kbit/s CAN, and worked on controller interface PCB design, fabrication, and functional testing. The [actuator interface PCB design page](actuator-interface-pcb/README.md) documents the four-layer layout and CAD checks.
 
 ## C++17 ROS 2 intersection follower
 
@@ -61,9 +61,9 @@ At the official event, the vehicle passed inspection after wiring repairs and di
 
 ## Actuator interface PCB
 
-I designed the [four-layer actuator interface PCB](actuator-interface-pcb/README.md) in EasyEDA around the vehicle’s existing steering and brake harnesses. The design page shows the schematic, top-layer routing and assembled 3D model, with the connector choices and verification results. After the revision was fitted to the vehicle, steering and braking operated during a test drive.
+I designed the [four-layer actuator interface PCB](actuator-interface-pcb/README.md) in EasyEDA around the vehicle’s existing steering and brake harnesses. The design page shows the schematic, top-layer routing and assembled 3D model, with the connector choices and CAD checks. The K-City footage above shows the project vehicle cornering and stopping during a pretest.
 
-**한국어 요약** · 기존 조향·제동 하네스를 반영해 후속 4층 PCB를 설계하고, 차량에 장착해 주행 중 조향·제동 동작을 확인했습니다. [회로도·배선도·3D 모델 보기](actuator-interface-pcb/README.md)
+**한국어 요약** · 대회 준비 과정에서 조향·제동 인터페이스를 설계·제작해 차량에 연결하고, K-City 사전 주행에서 조향·제동을 확인했습니다. 도면은 차량의 하네스와 신호 구성을 반영해 정리한 4층 설계입니다. [회로도·배선도·3D 모델 보기](actuator-interface-pcb/README.md)
 
 ## Source archive
 
